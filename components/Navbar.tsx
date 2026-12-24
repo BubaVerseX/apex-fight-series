@@ -12,6 +12,13 @@ import AngularButton from "@/components/ui/AngularButton";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 import TikTokIcon from "@/components/icons/TikTokIcon";
 
+// Georgian labels run much wider than English, so the full desktop bar (and
+// the visible phone number) kicks in later for KA. Class strings are literal
+// so Tailwind can see them.
+const DESKTOP_FLEX = { en: "lg:flex", ka: "xl:flex" } as const;
+const MOBILE_HIDE = { en: "lg:hidden", ka: "xl:hidden" } as const;
+const PHONE_TEXT = { en: "hidden xl:inline", ka: "hidden 2xl:inline" } as const;
+
 export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const pathname = usePathname();
@@ -62,7 +69,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className={`hidden items-center gap-5 xl:gap-8 ${DESKTOP_FLEX[lang]}`}>
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -70,7 +77,7 @@ export default function Navbar() {
                 key={item.key}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`font-heading text-sm uppercase tracking-[0.12em] transition-colors ${
+                className={`whitespace-nowrap font-heading text-[13px] uppercase tracking-[0.08em] transition-colors xl:text-sm xl:tracking-[0.12em] ${
                   active ? "text-apex-red-bright" : "text-white/85 hover:text-apex-red-bright"
                 }`}
               >
@@ -80,21 +87,23 @@ export default function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className={`hidden items-center gap-3 xl:gap-4 ${DESKTOP_FLEX[lang]}`}>
           <a
             href={`tel:${primaryPhone.tel}`}
-            className="flex items-center gap-1.5 font-heading text-sm tracking-wider text-white/85 transition-colors hover:text-apex-red-bright"
+            aria-label={`${t.nav.call}: ${primaryPhone.display}`}
+            title={primaryPhone.display}
+            className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap font-heading text-sm tracking-wider text-white/85 transition-colors hover:text-apex-red-bright"
           >
-            <Phone className="h-4 w-4 text-apex-red-bright" />
-            {primaryPhone.display}
+            <Phone className="h-4 w-4 shrink-0 text-apex-red-bright" />
+            <span className={PHONE_TEXT[lang]}>{primaryPhone.display}</span>
           </a>
           <LangToggle lang={lang} setLang={setLang} />
-          <AngularButton href="/contact" className="text-sm">
+          <AngularButton href="/contact" className="whitespace-nowrap text-sm">
             {t.nav.joinNow}
           </AngularButton>
         </div>
 
-        <div className="flex items-center gap-1.5 lg:hidden">
+        <div className={`flex items-center gap-1.5 ${MOBILE_HIDE[lang]}`}>
           <LangToggle lang={lang} setLang={setLang} />
           <a
             href={`tel:${primaryPhone.tel}`}
@@ -119,7 +128,7 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-apex-black px-4 pb-6 pt-2 lg:hidden"
+          className={`max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-apex-black px-4 pb-6 pt-2 ${MOBILE_HIDE[lang]}`}
         >
           <div className="flex flex-col">
             {NAV_ITEMS.map((item) => {
