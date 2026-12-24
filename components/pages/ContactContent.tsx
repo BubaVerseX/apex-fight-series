@@ -1,155 +1,121 @@
 "use client";
 
-import { MapPin, Phone, Mail, Send, MapPinned } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import type { ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/context";
-import AngularButton from "@/components/ui/AngularButton";
+import { siteConfig } from "@/lib/site-config";
+import PageHero from "@/components/ui/PageHero";
+import PhoneButtons from "@/components/ui/PhoneButtons";
 import InstagramIcon from "@/components/icons/InstagramIcon";
+import TikTokIcon from "@/components/icons/TikTokIcon";
+
+function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-apex-red/40 bg-apex-red/10 text-apex-red-bright">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <p className="font-heading text-xs uppercase tracking-wider text-apex-gray">{label}</p>
+        <div className="mt-1 text-white">{children}</div>
+      </div>
+    </li>
+  );
+}
 
 export default function ContactContent() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { instagram, tiktok } = siteConfig.socials;
 
   return (
     <div>
-      <section className="bg-grain relative overflow-hidden pb-16 pt-20 sm:pt-28">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(220,38,38,0.14), transparent 60%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl text-white sm:text-6xl">
-            {t.contact.pageHeading}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-apex-gray sm:text-lg">
-            {t.contact.pageIntro}
-          </p>
-        </div>
-      </section>
+      <PageHero title={t.contact.pageHeading}>
+        <p className="mx-auto mt-5 max-w-2xl text-apex-gray sm:text-lg">{t.contact.pageIntro}</p>
+      </PageHero>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          {/* Contact info + map */}
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <div>
             <ul className="space-y-6">
-              <li className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-apex-red/40 bg-apex-red/10">
-                  <MapPin className="h-5 w-5 text-apex-red-bright" />
-                </span>
-                <div>
-                  <p className="font-heading text-xs uppercase tracking-wider text-apex-gray">
-                    {t.contact.addressLabel}
-                  </p>
-                  <p className="mt-1 text-white">{t.contact.addressValue}</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-apex-red/40 bg-apex-red/10">
-                  <Phone className="h-5 w-5 text-apex-red-bright" />
-                </span>
-                <div>
-                  <p className="font-heading text-xs uppercase tracking-wider text-apex-gray">
-                    {t.contact.phoneLabel}
-                  </p>
-                  <p className="mt-1 text-white">{t.contact.phoneValue}</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-apex-red/40 bg-apex-red/10">
-                  <Mail className="h-5 w-5 text-apex-red-bright" />
-                </span>
-                <div>
-                  <p className="font-heading text-xs uppercase tracking-wider text-apex-gray">
-                    {t.contact.emailLabel}
-                  </p>
-                  <p className="mt-1 text-white">{t.contact.emailValue}</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-apex-red/40 bg-apex-red/10">
-                  <InstagramIcon className="h-5 w-5 text-apex-red-bright" />
-                </span>
-                <div>
-                  <p className="font-heading text-xs uppercase tracking-wider text-apex-gray">
-                    {t.contact.instagramLabel}
-                  </p>
-                  <a
-                    href="https://www.instagram.com/apex_fightseries/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 block text-white hover:text-apex-red-bright"
-                  >
-                    {t.contact.instagramValue}
+              <Row icon={<MapPin className="h-5 w-5" />} label={t.common.addressLabel}>
+                <p>{siteConfig.address[lang]}</p>
+                <p lang={lang === "en" ? "ka" : "en"} className="text-sm text-apex-gray-dark">
+                  {siteConfig.address[lang === "en" ? "ka" : "en"]}
+                </p>
+              </Row>
+              <Row icon={<Phone className="h-5 w-5" />} label={t.common.phoneLabel}>
+                {siteConfig.phones.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className="flex min-h-11 items-center text-lg hover:text-apex-red-bright">
+                    {p.display}
                   </a>
-                </div>
-              </li>
+                ))}
+              </Row>
+              {siteConfig.email && (
+                <Row icon={<Mail className="h-5 w-5" />} label={t.contact.emailLabel}>
+                  <a href={`mailto:${siteConfig.email}`} className="hover:text-apex-red-bright">
+                    {siteConfig.email}
+                  </a>
+                </Row>
+              )}
+              <Row icon={<Clock className="h-5 w-5" />} label={t.common.hoursLabel}>
+                {siteConfig.openingHours ? (
+                  siteConfig.openingHours.map((h) => (
+                    <p key={h.label.en}>
+                      {h.label[lang]}: {h.opens}–{h.closes}
+                    </p>
+                  ))
+                ) : (
+                  <p className="text-apex-gray">{t.common.hoursUnknown}</p>
+                )}
+              </Row>
+              <Row icon={<InstagramIcon className="h-5 w-5" />} label={t.contact.instagramLabel}>
+                <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-apex-red-bright">
+                  {instagram.handle}
+                </a>
+              </Row>
+              <Row icon={<TikTokIcon className="h-5 w-5" />} label={t.contact.tiktokLabel}>
+                <a href={tiktok.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-apex-red-bright">
+                  {tiktok.handle}
+                </a>
+              </Row>
             </ul>
 
-            <div className="clip-card mt-8 flex aspect-[4/3] flex-col items-center justify-center gap-3 border border-white/10 bg-[repeating-linear-gradient(135deg,#1c1c1c,#1c1c1c_10px,#141414_10px,#141414_20px)] text-center">
-              <MapPinned className="h-8 w-8 text-apex-red/70" strokeWidth={1.5} />
-              <span className="max-w-xs px-4 font-heading text-xs uppercase tracking-[0.15em] text-apex-gray">
-                {t.contact.mapPlaceholder}
-              </span>
+            <div className="clip-card mt-10 border border-apex-red/40 bg-apex-red/10 p-6 text-center sm:p-8">
+              <h2 className="font-display text-2xl text-white sm:text-3xl">{t.contact.directHeading}</h2>
+              <p className="mx-auto mt-3 max-w-md text-sm text-apex-gray sm:text-base">{t.contact.directBody}</p>
+              <PhoneButtons className="mt-6" />
+              <a
+                href={instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 font-heading text-sm uppercase tracking-[0.15em] text-white/80 hover:text-apex-red-bright"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                {t.contact.messageInstagram}
+              </a>
             </div>
           </div>
 
-          {/* Form */}
-          <div className="clip-card border border-white/10 bg-apex-black p-6 sm:p-8">
-            <h2 className="font-heading text-xl uppercase tracking-wide text-white">
-              {t.contact.formHeading}
-            </h2>
-            <form
-              className="mt-6 space-y-5"
-              onSubmit={(e) => e.preventDefault()}
+          <div className="flex flex-col">
+            <div className="clip-card relative aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#111] lg:aspect-auto lg:min-h-[520px] lg:flex-1">
+              <iframe
+                src={siteConfig.map.embedUrl}
+                title={t.contact.mapTitle}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0 [filter:grayscale(0.6)_contrast(1.05)]"
+              />
+            </div>
+            <a
+              href={siteConfig.map.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 self-start font-heading text-sm uppercase tracking-[0.15em] text-apex-red-bright hover:text-white"
             >
-              <div>
-                <label
-                  htmlFor="name"
-                  className="mb-2 block font-heading text-xs uppercase tracking-wider text-apex-gray"
-                >
-                  {t.contact.formName}
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  className="clip-card-sm w-full border border-white/15 bg-apex-black-soft px-4 py-3 text-white outline-none placeholder:text-apex-gray-dark focus:border-apex-red"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block font-heading text-xs uppercase tracking-wider text-apex-gray"
-                >
-                  {t.contact.formEmail}
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  className="clip-card-sm w-full border border-white/15 bg-apex-black-soft px-4 py-3 text-white outline-none placeholder:text-apex-gray-dark focus:border-apex-red"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="mb-2 block font-heading text-xs uppercase tracking-wider text-apex-gray"
-                >
-                  {t.contact.formMessage}
-                </label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  className="clip-card-sm w-full resize-none border border-white/15 bg-apex-black-soft px-4 py-3 text-white outline-none placeholder:text-apex-gray-dark focus:border-apex-red"
-                />
-              </div>
-              <AngularButton type="submit" className="w-full">
-                <Send className="h-4 w-4" />
-                {t.contact.formSubmit}
-              </AngularButton>
-              <p className="text-center text-xs uppercase tracking-wider text-apex-gray-dark">
-                {t.contact.formNote}
-              </p>
-            </form>
+              <ExternalLink className="h-4 w-4" />
+              {t.common.openInMaps}
+            </a>
           </div>
         </div>
       </section>

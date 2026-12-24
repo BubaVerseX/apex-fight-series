@@ -2,20 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
+import { siteConfig } from "@/lib/site-config";
+import { NAV_ITEMS } from "@/lib/nav";
 import InstagramIcon from "@/components/icons/InstagramIcon";
-
-const NAV_ITEMS: { key: "home" | "classes" | "pricing" | "about" | "contact"; href: string }[] = [
-  { key: "home", href: "/" },
-  { key: "classes", href: "/classes" },
-  { key: "pricing", href: "/pricing" },
-  { key: "about", href: "/about" },
-  { key: "contact", href: "/contact" },
-];
+import TikTokIcon from "@/components/icons/TikTokIcon";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -24,32 +19,23 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
-              <Image
-                src="/logo.png"
-                alt="APEX Fight Series"
-                width={36}
-                height={36}
-                className="h-8 w-8 object-contain"
-              />
-              <span className="font-display text-lg tracking-wide text-white">
-                APEX
-              </span>
+              <Image src="/logo.png" alt="" width={36} height={36} className="h-8 w-8 object-contain" />
+              <span className="font-display text-lg tracking-wide text-white">{siteConfig.name}</span>
             </Link>
             <p className="mt-4 font-heading text-sm uppercase tracking-[0.12em] text-apex-gray">
-              {t.footer.tagline}
+              {siteConfig.slogans.primary[lang]}
             </p>
+            <p className="mt-2 text-xs text-apex-gray-dark">{siteConfig.opened.label[lang]}</p>
           </div>
 
           <div>
-            <h3 className="font-heading text-sm uppercase tracking-[0.15em] text-white">
-              {t.footer.quickLinks}
-            </h3>
-            <ul className="mt-4 space-y-2.5">
+            <h3 className="font-heading text-sm uppercase tracking-[0.15em] text-white">{t.footer.quickLinks}</h3>
+            <ul className="mt-3">
               {NAV_ITEMS.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="text-sm text-apex-gray transition-colors hover:text-apex-red-bright"
+                    className="inline-flex min-h-10 items-center text-sm text-apex-gray transition-colors hover:text-apex-red-bright"
                   >
                     {t.nav[item.key]}
                   </Link>
@@ -59,50 +45,80 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm uppercase tracking-[0.15em] text-white">
-              {t.footer.contactHeading}
-            </h3>
+            <h3 className="font-heading text-sm uppercase tracking-[0.15em] text-white">{t.footer.contactHeading}</h3>
             <ul className="mt-4 space-y-3 text-sm text-apex-gray">
+              <li>
+                <a
+                  href={siteConfig.map.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-10 items-start gap-2 py-1 hover:text-apex-red-bright"
+                >
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-apex-red" />
+                  <span>{siteConfig.address[lang]}</span>
+                </a>
+              </li>
+              {siteConfig.phones.map((p) => (
+                <li key={p.tel}>
+                  <a href={`tel:${p.tel}`} className="flex min-h-10 items-center gap-2 text-base text-white hover:text-apex-red-bright">
+                    <Phone className="h-4 w-4 shrink-0 text-apex-red" />
+                    {p.display}
+                  </a>
+                </li>
+              ))}
+              {siteConfig.email && (
+                <li>
+                  <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 hover:text-apex-red-bright">
+                    <Mail className="h-4 w-4 shrink-0 text-apex-red" />
+                    {siteConfig.email}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-apex-red" />
-                <span>{t.footer.addressLine}</span>
-              </li>
-              <li>
-                <a href="mailto:info@apexfightseries.ge" className="hover:text-apex-red-bright">
-                  info@apexfightseries.ge
-                </a>
-              </li>
-              <li>
-                <a href="tel:+995555000000" className="hover:text-apex-red-bright">
-                  +995 555 00 00 00
-                </a>
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-apex-red" />
+                <span>
+                  {siteConfig.openingHours
+                    ? siteConfig.openingHours.map((h) => `${h.label[lang]} ${h.opens}–${h.closes}`).join(" · ")
+                    : t.common.hoursUnknown}
+                </span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-heading text-sm uppercase tracking-[0.15em] text-white">
-              {t.footer.followHeading}
-            </h3>
-            <a
-              href="https://www.instagram.com/apex_fightseries/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm text-apex-gray transition-colors hover:text-apex-red-bright"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              @apex_fightseries
-            </a>
+            <h3 className="font-heading text-sm uppercase tracking-[0.15em] text-white">{t.footer.followHeading}</h3>
+            <ul className="mt-3">
+              <li>
+                <a
+                  href={siteConfig.socials.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 text-sm text-apex-gray transition-colors hover:text-apex-red-bright"
+                >
+                  <InstagramIcon className="h-4 w-4" />
+                  Instagram {siteConfig.socials.instagram.handle}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.socials.tiktok.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 text-sm text-apex-gray transition-colors hover:text-apex-red-bright"
+                >
+                  <TikTokIcon className="h-4 w-4" />
+                  TikTok {siteConfig.socials.tiktok.handle}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-apex-gray-dark sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-apex-gray-dark sm:flex-row sm:text-left">
           <p>
-            © {year} APEX Fight Series. {t.footer.rights}
+            © {year} {siteConfig.name} · {siteConfig.brand}. {t.footer.rights}
           </p>
-          <p className="font-heading uppercase tracking-[0.15em]">
-            {t.footer.tagline}
-          </p>
+          <p className="font-heading uppercase tracking-[0.15em]">{siteConfig.slogans.secondary[lang]}</p>
         </div>
       </div>
     </footer>

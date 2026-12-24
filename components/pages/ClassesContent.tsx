@@ -1,83 +1,74 @@
 "use client";
 
-import { Swords, HandFist, Flame, HandGrab, Dumbbell, Baby, Clock, TrendingUp } from "lucide-react";
+import { Clock, TrendingUp } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/context";
-import PhotoPlaceholder from "@/components/PhotoPlaceholder";
-import AngularButton from "@/components/ui/AngularButton";
-
-const CLASS_ICONS = [Swords, HandFist, Flame, HandGrab, Dumbbell, Baby];
+import { siteConfig } from "@/lib/site-config";
+import DisciplineIcon from "@/components/icons/DisciplineIcon";
+import PageHero from "@/components/ui/PageHero";
+import PhoneButtons from "@/components/ui/PhoneButtons";
 
 export default function ClassesContent() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const otherLang = lang === "en" ? "ka" : "en";
 
   return (
     <div>
-      <section className="bg-grain relative overflow-hidden pb-20 pt-20 sm:pt-28">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(220,38,38,0.14), transparent 60%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl text-white sm:text-6xl">
-            {t.classes.pageHeading}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-apex-gray sm:text-lg">
-            {t.classes.pageIntro}
-          </p>
-          <p className="mx-auto mt-4 inline-block border border-apex-red/40 bg-apex-red/10 px-4 py-1.5 font-heading text-xs uppercase tracking-[0.15em] text-apex-red-bright">
-            {t.classes.placeholderScheduleNote}
-          </p>
-        </div>
-      </section>
+      <PageHero title={t.classes.pageHeading}>
+        <p className="mx-auto mt-5 max-w-2xl text-apex-gray sm:text-lg">{t.classes.pageIntro}</p>
+      </PageHero>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-12 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {t.classes.items.map((item, i) => {
-              const Icon = CLASS_ICONS[i % CLASS_ICONS.length];
+          <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {siteConfig.disciplines.map((item, i) => {
+              const sessions = siteConfig.schedule?.filter((s) => s.disciplineId === item.id) ?? [];
               return (
-                <div
-                  key={item.name}
-                  className="clip-card flex flex-col border border-white/10 bg-apex-black transition-colors hover:border-apex-red/50"
+                <article
+                  key={item.id}
+                  id={item.id}
+                  className="clip-card relative flex scroll-mt-24 flex-col border border-white/10 bg-[#111] p-6 transition-colors hover:border-apex-red/50"
                 >
-                  <PhotoPlaceholder label={item.name} aspect="video" />
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-7 w-7 text-apex-red-bright" strokeWidth={1.75} />
-                      <h2 className="font-heading text-xl uppercase tracking-wide text-white">
-                        {item.name}
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-apex-red/70" />
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <span aria-hidden className="font-display text-2xl text-white/50">{String(i + 1).padStart(2, "0")}</span>
+                      <h2 className="mt-1 font-heading text-xl uppercase tracking-wide text-white sm:text-2xl">
+                        {item.name[lang]}
                       </h2>
+                      {item.name[otherLang] !== item.name[lang] && (
+                        <p lang={otherLang} className="text-sm text-apex-gray-dark">
+                          {item.name[otherLang]}
+                        </p>
+                      )}
                     </div>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-apex-gray">
-                      {item.description}
-                    </p>
-                    <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm">
-                      <div className="flex items-center gap-2 text-apex-gray">
-                        <TrendingUp className="h-4 w-4 text-apex-red" />
-                        <span className="font-heading uppercase tracking-wider text-white/70">
-                          {t.classes.levelLabel}:
-                        </span>
-                        <span>{item.level}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-apex-gray">
-                        <Clock className="h-4 w-4 text-apex-red" />
-                        <span className="font-heading uppercase tracking-wider text-white/70">
-                          {t.classes.scheduleLabel}:
-                        </span>
-                        <span>{item.schedule}</span>
-                      </div>
-                    </div>
+                    <DisciplineIcon icon={item.icon} className="h-10 w-10 shrink-0 text-apex-red-bright" strokeWidth={1.5} />
                   </div>
-                </div>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-apex-gray">{item.description[lang]}</p>
+                  <dl className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-apex-gray">
+                      <TrendingUp className="h-4 w-4 text-apex-red" aria-hidden />
+                      <dt className="font-heading uppercase tracking-wider text-white/70">{t.classes.levelLabel}:</dt>
+                      <dd>{item.level[lang]}</dd>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-apex-gray">
+                      <Clock className="h-4 w-4 text-apex-red" aria-hidden />
+                      <dt className="font-heading uppercase tracking-wider text-white/70">{t.classes.scheduleLabel}:</dt>
+                      <dd>
+                        {sessions.length > 0
+                          ? sessions.map((s) => `${s.day[lang]} ${s.time}`).join(" · ")
+                          : t.classes.scheduleUnknown}
+                      </dd>
+                    </div>
+                  </dl>
+                </article>
               );
             })}
           </div>
 
-          <div className="mt-14 flex justify-center">
-            <AngularButton href="/pricing">{t.nav.pricing}</AngularButton>
+          <div className="clip-card mx-auto mt-14 max-w-3xl border border-apex-red/40 bg-apex-red/10 p-6 text-center sm:p-10">
+            <h2 className="font-display text-2xl text-white sm:text-3xl">{t.classes.ctaHeading}</h2>
+            <p className="mx-auto mt-3 max-w-xl text-apex-gray">{t.classes.ctaBody}</p>
+            <PhoneButtons className="mt-6" />
           </div>
         </div>
       </section>
