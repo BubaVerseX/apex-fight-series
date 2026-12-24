@@ -232,15 +232,15 @@ export const translations: Record<Language, Dictionary> = {
       heroHeadline1: "გზა",
       heroHeadline2: "მწვერვალისკენ!",
       heroSubheadline:
-        "APEX MMA Club საბურთალოზე, თბილისში. ბოქსი, MMA, კიკბოქსინგი, მუაი ტაი, თავისუფალი ჭიდაობა, ჯიუ-ჯიცუ და გრეპლინგი — დამწყებებისთვისაც და მოქმედი მებრძოლებისთვისაც.",
+        "APEX MMA Club საბურთალოზე, თბილისში. ბოქსი, MMA, კიკბოქსინგი, მუაი ტაი, თავისუფალი ჭიდაობა, ჯიუ-ჯიცუ და გრეპლინგი — დამწყებებისთვისაც და გამოცდილი მებრძოლებისთვისაც.",
       ctaPrimary: "ვარჯიშების ნახვა",
       ctaSecondary: "დაგვიკავშირდი",
       disciplinesHeading: "7 დისციპლინა. ერთი დარბაზი.",
-      disciplinesSub: "აირჩიე ერთი დისციპლინა ან გააერთიანე რამდენიმე. ყველა დონე მისასალმებელია.",
+      disciplinesSub: "აირჩიე ერთი დისციპლინა ან გააერთიანე რამდენიმე. მოდი ნებისმიერი დონით.",
       carouselPrev: "წინა დისციპლინა",
       carouselNext: "შემდეგი დისციპლინა",
       carouselGoTo: (name) => `აჩვენე: ${name}`,
-      carouselHint: "გადაათრიე, გადაფურცლე ან შეეხე ბარათს",
+      carouselHint: "გადაფურცლე ან დააჭირე ბარათს",
       seeAllClasses: "ყველა ვარჯიში",
       stats: {
         disciplines: "დისციპლინა",
@@ -253,7 +253,7 @@ export const translations: Record<Language, Dictionary> = {
       valuesHeading: "ჩვენი პრინციპები",
       galleryHeading: "APEX შიგნიდან",
       gallerySub: "დარბაზი, გუნდი, შრომა.",
-      galleryHint: "დაატრიალე · შეეხე ფოტოს გასახსნელად",
+      galleryHint: "დაატრიალე · დააჭირე ფოტოს",
       galleryPlaceholder: "ფოტო",
       lightboxClose: "დახურვა",
       lightboxPrev: "წინა ფოტო",
@@ -266,7 +266,7 @@ export const translations: Record<Language, Dictionary> = {
     classes: {
       pageHeading: "ჩვენი ვარჯიშები",
       pageIntro:
-        "შვიდი დისციპლინა ერთ სივრცეში. ყველა დონე მისასალმებელია — მწვრთნელები პირველივე დღიდან შენთვის სწორ ტემპს შეარჩევენ.",
+        "შვიდი დისციპლინა ერთ სივრცეში. მოდი ნებისმიერი დონით — მწვრთნელები პირველივე დღიდან შენთვის სწორ ტემპს შეარჩევენ.",
       levelLabel: "დონე",
       scheduleLabel: "განრიგი",
       scheduleUnknown: "მიმდინარე განრიგისთვის დაგვირეკე",

@@ -10,6 +10,16 @@ import { ARC_STAGE_CLASS, ARC_WRAPPER_CLASS } from "./arc-layout";
 const ITEMS = siteConfig.disciplines;
 const N = ITEMS.length;
 
+/** Shrinks el's font size (min 11px) until no single word overflows its box. */
+function fitText(el: HTMLElement) {
+  el.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 0.5 && size > 11) {
+    size -= 1;
+    el.style.fontSize = `${size}px`;
+  }
+}
+
 interface Layout {
   cardW: number;
   cardH: number;
@@ -38,6 +48,7 @@ export default function ArcCarousel() {
   const [active, setActive] = useState(0);
 
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const nameRef = useRef<HTMLParagraphElement>(null);
   const layoutRef = useRef<Layout>(compact ? MOBILE : DESKTOP);
   const reducedRef = useRef(false);
 
@@ -232,6 +243,30 @@ export default function ArcCarousel() {
     }
   };
 
+  // Never break inside a word: if the longest word of a name doesn't fit the
+  // card (or the name row under the arc), step the font size down until it does.
+  useLayoutEffect(() => {
+    const fitAll = () => {
+      const els: HTMLElement[] = [];
+      cardRefs.current.forEach((card) => {
+        const h = card?.querySelector<HTMLElement>("[data-fit]");
+        if (h) els.push(h);
+      });
+      if (nameRef.current) els.push(nameRef.current);
+      for (const el of els) fitText(el);
+    };
+    fitAll();
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) fitAll();
+    });
+    window.addEventListener("resize", fitAll);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("resize", fitAll);
+    };
+  }, [lang, compact, active]);
+
   const layout = compact ? MOBILE : DESKTOP;
   const current = ITEMS[active];
 
@@ -289,11 +324,11 @@ export default function ArcCarousel() {
                   />
                 </div>
                 <div>
-                  <h3 className="font-heading text-lg uppercase leading-tight tracking-wide text-white [overflow-wrap:anywhere] sm:text-xl">
+                  <h3 data-fit className="font-heading text-lg uppercase leading-tight tracking-wide text-white break-normal hyphens-none sm:text-xl">
                     {item.name[lang]}
                   </h3>
                   {item.name[otherLang] !== item.name[lang] && (
-                    <p lang={otherLang} className="mt-1 text-xs text-apex-gray">
+                    <p lang={otherLang} className="mt-1 text-xs text-apex-gray break-normal hyphens-none">
                       {item.name[otherLang]}
                     </p>
                   )}
@@ -321,7 +356,7 @@ export default function ArcCarousel() {
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
-          <p aria-live="polite" className="min-w-0 font-display text-2xl uppercase text-white sm:text-3xl">
+          <p ref={nameRef} aria-live="polite" className="min-w-0 flex-1 font-display text-2xl uppercase text-white break-normal hyphens-none sm:text-3xl">
             {current.name[lang]}
           </p>
           <button
